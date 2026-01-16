@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinaria | Inicio de Sesión</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="logo">
+        🐶🐱
+        <h1>Veterinaria</h1>
+        <p>Registro de Cirugías</p>
+    </div>
+
+    <input type="text" id="cuenta" placeholder="Número de cuenta">
+    <input type="password" id="password" placeholder="Contraseña">
+
+    <button onclick="login()">Iniciar sesión</button>
+    <button class="registro" onclick="registrar()">Registrarse</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+function obtenerUsuarios() {
+    return JSON.parse(localStorage.getItem("usuarios")) || {};
+}
+
+function registrar() {
+    let cuenta = document.getElementById("cuenta").value;
+    let pass = document.getElementById("password").value;
+
+    if (!cuenta || !pass) {
+        mensaje("Completa todos los campos");
+        return;
+    }
+
+    let usuarios = obtenerUsuarios();
+    if (usuarios[cuenta]) {
+        mensaje("El usuario ya existe");
+        return;
+    }
+
+    usuarios[cuenta] = pass;
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    mensaje("Usuario registrado ✔", true);
+}
+
+function login() {
+    let cuenta = document.getElementById("cuenta").value;
+    let pass = document.getElementById("password").value;
+    let usuarios = obtenerUsuarios();
+
+    if (usuarios[cuenta] === pass) {
+        localStorage.setItem("sesion", cuenta);
+        window.location.href = "menu.html"; // 👉 MENÚ INTERMEDIO
+    } else {
+        mensaje("Datos incorrectos");
+    }
+}
+
+function mensaje(texto, ok = false) {
+    let m = document.getElementById("msg");
+    m.textContent = texto;
+    m.className = ok ? "ok" : "error";
+}
+</script>
+
+</body>
+</html>
